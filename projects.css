@@ -17,11 +17,12 @@
 .projectMosaic {display:grid;grid-template-columns:1.65fr 1fr 1fr;grid-template-rows:repeat(2,clamp(160px,18vw,270px));gap:12px}
 .projectTile {position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:14px;background:#173c64;text-align:left;color:white;isolation:isolate;box-shadow:0 8px 22px #03132b59}
 .projectTile:first-child {grid-row:span 2}
-.projectTileImage {position:absolute;inset:0;overflow:hidden;animation:project-reveal .65s cubic-bezier(.22,.8,.25,1) both;animation-delay:var(--photo-delay)}
+.projectTileImage {position:absolute;inset:0;overflow:hidden;opacity:0;transform:scale(1.035);z-index:0;transition:opacity .2s ease .75s,transform .65s cubic-bezier(.22,.8,.25,1)}
+.projectTileImage.isActive {opacity:1;transform:scale(1);z-index:1;transition:opacity .55s ease var(--photo-delay),transform .65s cubic-bezier(.22,.8,.25,1) var(--photo-delay)}
 .projectTileImage img {display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
-.projectTileImage::after {content:'';position:absolute;inset:0;background:linear-gradient(0deg,#001227df 0%,#00132742 38%,transparent 65%);pointer-events:none}
+.projectTileImage::after {content:'';position:absolute;inset:0;background:linear-gradient(0deg,#001227ed 0%,#00132765 32%,transparent 68%);pointer-events:none}
 @keyframes project-reveal {from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-.projectTile:hover img {transform:scale(1.045)}
+@media(hover:hover) and (pointer:fine){.projectTile:hover img {transform:scale(1.045)}}
 .projectCaption {position:absolute;z-index:1;left:15px;right:12px;bottom:15px;display:grid;gap:5px}
 .projectCaption span {font-size:10px;text-transform:uppercase;letter-spacing:.07em;font-weight:800;color:#ffcf59}
 .projectCaption strong {font-size:clamp(14px,1.18vw,19px);letter-spacing:-.015em;line-height:1.25}
@@ -62,16 +63,16 @@ body:has(.projectDialog[open]) {overflow:hidden}
   .projectShuffle svg {width:16px}
   .projectAuto {width:42px;min-height:44px}
   .projectCount {font-size:10px;letter-spacing:0}
-  .projectMosaic {gap:8px}
-  .projectTile {aspect-ratio:1.13;border-radius:9px}
-  .projectTile:first-child {aspect-ratio:1.26}
+  .projectMosaic {gap:10px}
+  .projectTile {aspect-ratio:1.04;border-radius:12px}
+  .projectTile:first-child {aspect-ratio:1.32;border-radius:16px}
   .projectTile:first-child .projectCaption {left:15px;bottom:15px}
-  .projectCaption {left:9px;bottom:9px;right:7px;gap:3px}
-  .projectCaption span {font-size:9px;letter-spacing:.02em}
-  .projectCaption strong {font-size:12px}
+  .projectCaption {left:11px;bottom:11px;right:9px;gap:4px}
+  .projectCaption span {font-size:9px;letter-spacing:.025em}
+  .projectCaption strong {font-size:clamp(12px,3.5vw,15px)}
   .projectExpand {width:32px;height:32px;top:7px;right:7px}
   .projectBottom {flex-direction:column;align-items:flex-start;gap:2px}
   .projectBottom>span {font-size:11px}
   .projectViewerTop {padding:12px}
 }
-@media(prefers-reduced-motion:reduce){.projectTileImage,.projectViewerImage img {animation:none}.projectTileImage img {transition:none}}
+@media(prefers-reduced-motion:reduce){.projectTileImage,.projectTileImage.isActive,.projectTileImage img {transition:none;transform:none}.projectViewerImage img {animation:none}}

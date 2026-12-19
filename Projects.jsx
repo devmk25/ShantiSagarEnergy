@@ -38,9 +38,9 @@ export default function Projects(){
 
   useEffect(()=>{
     if(!auto || !visible || hovered || focused || viewerOpen) return
-    const timer = window.setInterval(()=>setGroup(current=>1-current),7000)
-    return ()=>window.clearInterval(timer)
-  },[auto,visible,hovered,focused,viewerOpen])
+    const timer = window.setTimeout(()=>setGroup(current=>1-current),3000)
+    return ()=>window.clearTimeout(timer)
+  },[auto,visible,hovered,focused,viewerOpen,group])
 
   function openPhoto(index){
     setSelected(index)
@@ -66,17 +66,23 @@ export default function Projects(){
           <button className="projectAuto" type="button" onClick={()=>setAuto(current=>!current)} aria-label={auto?'Pause automatic shuffle':'Start automatic shuffle'} title={auto?'Pause automatic shuffle':'Start automatic shuffle'}>{auto?<Pause/>:<Play/>}</button>
         </div>
       </div>
-      <div className="projectMosaic" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)}
-        onFocus={()=>setFocused(true)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(false)}}>
+      <div className="projectMosaic"
+        onPointerEnter={event=>{if(event.pointerType==='mouse')setHovered(true)}}
+        onPointerLeave={event=>{if(event.pointerType==='mouse')setHovered(false)}}
+        onFocus={event=>setFocused(event.target.matches(':focus-visible'))}
+        onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(false)}}>
         {displayed.map((photo,index)=><button type="button" className="projectTile" key={index}
           aria-label={'View '+photo.title} onClick={()=>openPhoto(group*5+index)}>
-          <div className="projectTileImage" key={photo.file} style={{'--photo-delay':index*55+'ms'}}>
-            <img src={photoPath(photo)} alt={photo.title} loading="lazy" decoding="async" style={{objectPosition:photo.position}}/>
-            <div className="projectCaption">
-              <span>{photo.category}</span>
-              <strong>{photo.title}</strong>
+          {[photos[index],photos[index+5]].map((layer,layerIndex)=>
+            <div className={'projectTileImage'+(layerIndex===group?' isActive':'')} key={layer.file}
+              aria-hidden={layerIndex!==group} style={{'--photo-delay':index*40+'ms'}}>
+              <img src={photoPath(layer)} alt={layer.title} loading="lazy" decoding="async" style={{objectPosition:layer.position}}/>
+              <div className="projectCaption">
+                <span>{layer.category}</span>
+                <strong>{layer.title}</strong>
+              </div>
             </div>
-          </div>
+          )}
           <span className="projectExpand" aria-hidden="true"><Expand/></span>
         </button>)}
       </div>
