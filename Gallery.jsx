@@ -1,5 +1,4 @@
-import React, {useRef, useState} from 'react'
-import {ArrowLeft, ArrowRight, Download, Expand, X, ZoomIn, ZoomOut} from 'lucide-react'
+import React, {useEffect, useRef, useState} from 'react'
 import './gallery.css'
 
 const posters = [
@@ -15,74 +14,51 @@ const posters = [
 
 export default function Gallery(){
   const [index, setIndex] = useState(0)
-  const [zoom, setZoom] = useState(false)
-  const dialog = useRef(null)
-  const start = useRef(null)
-  const [id,title,description] = posters[index]
-  const src = '/'+id+'.jpg'
-  const count = String(index+1).padStart(2,'0')+' / 08'
+  const [visible,setVisible] = useState(false)
+  const [reducedMotion,setReducedMotion] = useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const section = useRef(null)
 
-  function move(step){
-    setZoom(false)
-    setIndex(i=>(i+step+posters.length)%posters.length)
-  }
-  function keys(e){
-    if(zoom || !['ArrowLeft','ArrowRight'].includes(e.key)) return
-    e.preventDefault()
-    move(e.key==='ArrowRight'?1:-1)
-  }
-  const swipe = {
-    onTouchStart(e){start.current=e.touches.length===1 ? e.touches[0] : null},
-    onTouchEnd(e){
-      const p=start.current
-      start.current=null
-      if(!p || zoom || e.touches.length) return
-      const dx=e.changedTouches[0].clientX-p.clientX
-      const dy=e.changedTouches[0].clientY-p.clientY
-      if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) move(dx<0?1:-1)
-    }
-  }
-  const controls = <>
-    <button aria-label="Previous poster" onClick={()=>move(-1)}><ArrowLeft/></button>
-    <button aria-label="Next poster" onClick={()=>move(1)}><ArrowRight/></button>
-  </>
+  useEffect(()=>{
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = event=>setReducedMotion(event.matches)
+    preference.addEventListener('change',update)
+    return ()=>preference.removeEventListener('change',update)
+  },[])
 
-  return <section className="pale" id="gallery" aria-labelledby="galleryTitle" onKeyDown={keys}>
+  useEffect(()=>{
+    const observer = new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:0.2})
+    observer.observe(section.current)
+    return ()=>observer.disconnect()
+  },[])
+
+  useEffect(()=>{
+    if(reducedMotion || !visible) return
+    const timer = window.setTimeout(()=>setIndex(current=>(current+1)%posters.length),3000)
+    return ()=>window.clearTimeout(timer)
+  },[index,reducedMotion,visible])
+
+  return <section className="pale" id="gallery" ref={section} aria-labelledby="galleryTitle">
     <div className="wrap pad">
       <div className="label">Gallery</div>
       <h2 id="galleryTitle">Sunny Boy product gallery</h2>
-      <div className="posterDeck">
-        <button className="posterStage" onClick={()=>dialog.current.showModal()} aria-label={'Enlarge '+title} {...swipe}>
-          <img className="posterBackdrop" loading="lazy" alt="" src={src}/>
-          <img className="posterArt" key={id} loading="lazy" alt={title} src={src}/>
-        </button>
-        <div className="posterInfo">
-          <div className="posterControls"><span>{count}</span>{controls}</div>
-          <div aria-live="polite" aria-atomic="true"><h3>{title}</h3><p>{description}</p></div>
-          <div className="posterActions">
-            <button onClick={()=>dialog.current.showModal()}><Expand/>Enlarge</button>
-            <a href={src} download={'SMA-Sunny-Boy-'+id+'.jpg'}><Download/>Download</a>
-          </div>
-          <div className="posterThumbs">
-            {posters.map(([file,name],i)=><button key={file} aria-label={'Show '+name} aria-pressed={i===index} onClick={()=>setIndex(i)}>
-              <img loading="lazy" alt="" src={'/'+file+'.jpg'}/>
-            </button>)}
-          </div>
-        </div>
+      <div className={'posterDeck'+(reducedMotion?' posterDeckStatic':'')}>
+        {posters.map(([id,title,description],position)=>{
+          const active = reducedMotion || position===index
+          const src = '/'+id+'.jpg'
+          return <article key={id} className={'posterSlide'+(active?' isActive':'')} aria-hidden={!active}>
+            <div className="posterStage">
+              <img className="posterBackdrop" loading="lazy" decoding="async" alt="" src={src}/>
+              <img className="posterArt" loading="lazy" decoding="async" alt={title} src={src}/>
+            </div>
+            <div className="posterInfo">
+              <div className="posterInfoAccent" aria-hidden="true"/>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
+          </article>
+        })}
       </div>
       <p className="note">Warranty extensions and connected services depend on regional availability and registration. Please confirm terms with our team.</p>
     </div>
-    <dialog className="posterDialog" ref={dialog} aria-label="Enlarged product gallery" onClose={()=>setZoom(false)}
-      onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
-      <div className="posterControls">
-        <span aria-live="polite">{count}</span>
-        {controls}
-        <button aria-label={zoom?'Fit poster':'Zoom in'} onClick={()=>setZoom(!zoom)}>{zoom?<ZoomOut/>:<ZoomIn/>}</button>
-        <button aria-label="Close gallery" onClick={()=>dialog.current.close()}><X/></button>
-      </div>
-      <div key={id+String(zoom)} className={'posterView'+(zoom?' zoomed':'')} {...swipe}>
-        <img src={src} alt={title}/>
-      </div>
-    </dialog>
   </section>
 }
