@@ -2,6 +2,7 @@ import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import FAQ from './FAQ.jsx'
 import Gallery from './Gallery.jsx'
+import Projects from './Projects.jsx'
 import Products from './Products.jsx'
 import HeroInverter from './HeroInverter.jsx'
 import Enquiry from './Enquiry.jsx'
@@ -13,7 +14,7 @@ import '@fontsource-variable/manrope'
 import './style.css'
 
 const contacts=[['Nishant Patil','9322554569'],['Sanket Patil','9322551987']]
-const sections=['Home','About Us','Products','Gallery','FAQ','Contact']
+const sections=['Home','About Us','Products','Projects','Gallery','FAQ','Contact']
 const slug=s=>s.toLowerCase().replace(' ','-')
 const models=range.map(row=>row[0])
 const slides=[
@@ -98,6 +99,7 @@ function App(){
  </section>
  <Products quote={quote}/>
  <Guide quote={quote}/>
+ <Projects/>
  <Gallery/>
  <FAQ quote={quote}/>
  <Enquiry contacts={contacts} models={models}/>

@@ -18,7 +18,7 @@
 .mainBar{height:82px;justify-content:space-between}
 .mainBar .brand{flex-shrink:0}
 .mainBar .headerQuote{height:46px;padding:0 19px;gap:10px;order:3}
-#primaryNav{gap:clamp(18px,2.3vw,40px);font-size:15px;font-weight:700}
+#primaryNav{gap:clamp(13px,1.6vw,28px);font-size:15px;font-weight:700}
 .navEntry{position:relative}
 .navEntry>a{position:relative;min-height:46px;white-space:nowrap}
 .navEntry>a:after{
@@ -45,7 +45,7 @@
 .topHeader :focus-visible{outline:3px solid #4a95db;outline-offset:1px}
 .menuCall,.menuToggle{display:none}
 @media(min-width:981px) and (max-width:1120px){
-  #primaryNav{font-size:14px;gap:17px}
+  #primaryNav{font-size:14px;gap:12px}
   .mainBar .brand{font-size:17px}
   .mainBar .brand img{width:58px}
   .mainBar .headerQuote{font-size:14px;padding:0 14px}
