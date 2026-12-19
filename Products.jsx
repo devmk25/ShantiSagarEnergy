@@ -22,7 +22,7 @@ export default function Products({quote}){
       <li><ShieldCheck/>IP65 enclosure</li>
     </ul>
     <div className="modelGrid">
-      {range.map(([kw,power,min,current,eff])=>
+      {range.map(([kw,power,current])=>
         <article key={kw} id={'sunny-boy-'+kw.replace('.','-')} tabIndex={-1} className="modelCard">
           <div className="modelTop">
             <InverterImage className="modelImage"/>
@@ -30,9 +30,9 @@ export default function Products({quote}){
           </div>
           <dl>
             <div><dt>Max. panel power</dt><dd>{power.toLocaleString('en-IN')} Wp</dd></div>
-            <div><dt>MPP voltage</dt><dd>{min}–500 V</dd></div>
+            <div><dt>Double MPPT</dt><dd>2 (A: 2; B: 2)</dd></div>
             <div><dt>Rated AC current</dt><dd>{current} A</dd></div>
-            <div><dt>European efficiency</dt><dd>{eff.toFixed(1)}%</dd></div>
+            <div><dt>Efficiency</dt><dd>97%</dd></div>
           </dl>
           <button className="btn navy" aria-label={'Get a quote for Sunny Boy '+kw+' kW'} onClick={()=>quote(kw)}>Get a Quote <ArrowUpRight/></button>
         </article>

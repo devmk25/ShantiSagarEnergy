@@ -2,11 +2,11 @@ import React from 'react'
 import {CloudSun, Smartphone, Wifi, ArrowUpRight} from 'lucide-react'
 
 export const range = [
-  ['3.0',5500,110,13.1,96.4],
-  ['3.6',5500,130,15.7,96.5],
-  ['4.0',7500,140,17.4,96.5],
-  ['5.0',7500,175,21.7,96.5],
-  ['6.0',9000,210,26.1,96.6]
+  ['3.0',5500,13.1],
+  ['3.6',5500,15.7],
+  ['4.0',7500,17.4],
+  ['5.0',7500,21.7],
+  ['6.0',9000,26.1]
 ]
 
 const features = [
@@ -32,17 +32,17 @@ export function Guide({quote}) {
       <h2>Compare all five models</h2>
       <p>Rated output is the AC power the inverter delivers. Maximum panel power is the combined peak DC rating of the panels, measured in watts peak (Wp). For example, the 4.0 and 5.0 kW models share a 7,500 Wp panel limit but have different output ratings.</p>
       <table>
-        <thead><tr>{['Rated output','Max. panel power','MPP voltage range','Rated AC current','European efficiency','Enquire'].map(t=><th key={t} scope="col">{t}</th>)}</tr></thead>
-        <tbody>{range.map(([kw,power,min,current,eff])=><tr key={kw}>
+        <thead><tr>{['Rated output','Max. panel power','Double MPPT','Rated AC current','Efficiency','Enquire'].map(t=><th key={t} scope="col">{t}</th>)}</tr></thead>
+        <tbody>{range.map(([kw,power,current])=><tr key={kw}>
           <th scope="row">{kw} kW</th>
           <td data-title="Max. panel power">{power.toLocaleString('en-IN')} Wp</td>
-          <td data-title="MPP voltage range">{min} – 500 V</td>
+          <td data-title="Double MPPT">2 (A: 2; B: 2)</td>
           <td data-title="Rated AC current">{current} A</td>
-          <td data-title="European efficiency">{eff}%</td>
+          <td data-title="Efficiency">97%</td>
           <td><button className="textLink" aria-label={'Quote for '+kw+' kW'} onClick={()=>quote(kw)}>Get a quote <ArrowUpRight/></button></td>
         </tr>)}</tbody>
       </table>
-      <p className="note">MPP is the operating range for maximum power tracking. European efficiency reflects performance at different loads. Values come from the SMA Sunny Boy 1AV-41 datasheet (October 2023), with AC current rated at 230 V.</p>
+      <p className="note">Double MPPT means two maximum power point trackers, with two inputs assigned to each tracker (A: 2; B: 2). Values come from the SMA Sunny Boy 1AV-41 datasheet (October 2023), with AC current rated at 230 V.</p>
     </section>
   </>
 }
