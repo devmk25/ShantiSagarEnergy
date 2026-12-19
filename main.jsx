@@ -12,7 +12,7 @@ import {ArrowUpRight,ArrowRight,Phone,ShieldCheck,Sun,Headset,MonitorSmartphone,
 import '@fontsource-variable/manrope'
 import './style.css'
 
-const contacts=[['Nishant Patil','7020239779'],['Sanket Patil','9158404567']]
+const contacts=[['Nishant Patil','9322554569'],['Sanket Patil','9322551987']]
 const sections=['Home','About Us','Products','Gallery','FAQ','Contact']
 const slug=s=>s.toLowerCase().replace(' ','-')
 const models=range.map(row=>row[0])
