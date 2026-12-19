@@ -20,6 +20,7 @@ export default function Projects(){
   const [group,setGroup] = useState(0)
   const [reducedMotion,setReducedMotion] = useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [visible,setVisible] = useState(false)
+  const [loaded,setLoaded] = useState(()=>new Set())
   const section = useRef(null)
   const tiles = reducedMotion ? photos.map(photo=>[photo]) : photos.slice(0,5).map((photo,index)=>[photo,photos[index+5]])
   const activeGroup = reducedMotion ? 0 : group
@@ -38,10 +39,11 @@ export default function Projects(){
   },[])
 
   useEffect(()=>{
-    if(reducedMotion || !visible) return
+    const nextPhotos = photos.slice((1-group)*5,(1-group)*5+5)
+    if(reducedMotion || !visible || !nextPhotos.every(photo=>loaded.has(photo.file))) return
     const timer = window.setTimeout(()=>setGroup(current=>1-current),3000)
     return ()=>window.clearTimeout(timer)
-  },[reducedMotion,visible,group])
+  },[reducedMotion,visible,group,loaded])
 
   return <section id="projects" className="projectShowcase" ref={section} aria-labelledby="projectTitle">
     <div className="wrap pad">
@@ -57,7 +59,8 @@ export default function Projects(){
           {layers.map((layer,layerIndex)=>
             <div className={'projectTileImage'+(layerIndex===activeGroup?' isActive':'')} key={layer.file}
               aria-hidden={layerIndex!==activeGroup} style={{'--photo-delay':index*40+'ms'}}>
-              <img src={photoPath(layer)} alt={layer.title} loading="lazy" decoding="async" style={{objectPosition:layer.position}}/>
+              <img src={photoPath(layer)} alt={layer.title} loading="eager" fetchPriority="low" decoding="async" style={{objectPosition:layer.position}}
+                onLoad={()=>setLoaded(current=>current.has(layer.file)?current:new Set([...current,layer.file]))}/>
               <div className="projectCaption">
                 <span>{layer.category}</span>
                 <strong>{layer.title}</strong>

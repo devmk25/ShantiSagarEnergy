@@ -25,7 +25,8 @@
   position:relative;
   overflow:hidden;
   isolation:isolate;
-  min-height:clamp(360px,36vw,570px);
+  height:clamp(360px,36vw,570px);
+  container-type:size;
 }
 .posterStage img {
   position:absolute;
@@ -41,11 +42,18 @@
   opacity:.32;
   z-index:-1;
 }
-.posterArt {
-  transform:scale(1.035);
+.posterArtFrame {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:min(100cqw,calc(100cqh * var(--poster-ratio)));
+  aspect-ratio:var(--poster-ratio);
+  overflow:hidden;
+  transform:translate(-50%,-50%) scale(1.025);
   transition:transform .7s cubic-bezier(.22,.8,.25,1);
 }
-.posterSlide.isActive .posterArt {transform:scale(1)}
+.posterStage .posterArt {height:auto;object-fit:initial}
+.posterSlide.isActive .posterArtFrame {transform:translate(-50%,-50%) scale(1)}
 .posterInfo {
   padding:clamp(24px,3vw,48px);
   display:flex;
@@ -66,6 +74,11 @@
   line-height:1.2;
 }
 .posterInfo p {color:#deebfe;font-size:15px;line-height:1.65;margin:0}
+.posterSales {margin-top:24px;padding-top:16px;border-top:1px solid #ffffff35}
+.posterSales>span {color:#b6cee8;font-size:12px;font-weight:750;letter-spacing:.04em}
+.posterSales>div {display:grid;gap:7px;margin-top:9px}
+.posterSales>div>span {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#f0f5ff;font-size:13px}
+.posterSales strong {color:var(--gold);white-space:nowrap}
 #gallery .note {margin:20px 0 0}
 .posterDeckStatic {
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -81,13 +94,13 @@
   overflow:hidden;
 }
 .posterDeckStatic .posterStage {
-  min-height:0;
+  height:auto;
   aspect-ratio:1.2;
 }
 @media(max-width:900px) {
   .posterDeck {border-radius:16px;max-width:680px;margin-inline:auto}
   .posterSlide {grid-template-columns:100%;grid-template-rows:auto 1fr}
-  .posterStage {min-height:0;aspect-ratio:1.15;max-height:480px}
+  .posterStage {height:auto;aspect-ratio:1.15;max-height:480px}
   .posterInfo {padding:24px;justify-content:flex-start}
   .posterInfo h3 {margin-top:12px}
 }
@@ -96,8 +109,11 @@
   .posterInfo {padding:20px}
   .posterInfo h3 {font-size:23px;margin-bottom:8px}
   .posterInfo p {font-size:14px}
+  .posterSales {margin-top:18px;padding-top:14px}
+  .posterSales>div>span {font-size:12px}
   .posterDeckStatic {grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce) {
-  .posterSlide,.posterSlide.isActive,.posterArt {transition:none;transform:none}
+  .posterSlide,.posterSlide.isActive,.posterArtFrame {transition:none}
+  .posterArtFrame {transform:translate(-50%,-50%)}
 }

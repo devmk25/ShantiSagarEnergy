@@ -7,7 +7,7 @@ import Products from './Products.jsx'
 import HeroInverter from './HeroInverter.jsx'
 import Enquiry from './Enquiry.jsx'
 import {Guide, range} from './Guide.jsx'
-import React,{useEffect,useState} from 'react'
+import React,{useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {ArrowUpRight,ArrowRight,Phone,ShieldCheck,Sun,Headset,MonitorSmartphone,X} from 'lucide-react'
 import '@fontsource-variable/manrope'
@@ -45,14 +45,21 @@ function ContactPicker({call=false}){
  </div>
 }
 function App(){
- const [active,setActive]=useState('home'),[slide,setSlide]=useState(0),[heroPaused,setHeroPaused]=useState(false)
- const [label,title,line,copy,action,target]=slides[slide]
+ const [active,setActive]=useState('home'),[slide,setSlide]=useState(0)
+ const [heroHovered,setHeroHovered]=useState(false),[heroFocused,setHeroFocused]=useState(false),[heroVisible,setHeroVisible]=useState(true)
+ const heroRef=useRef(null)
 
  useEffect(()=>{
-  if(heroPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const observer=new IntersectionObserver(([entry])=>setHeroVisible(entry.isIntersecting),{threshold:0.15})
+  observer.observe(heroRef.current)
+  return ()=>observer.disconnect()
+ },[])
+
+ useEffect(()=>{
+  if(!heroVisible || heroHovered || heroFocused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const timer=window.setInterval(()=>setSlide(current=>(current+1)%slides.length),2000)
   return ()=>window.clearInterval(timer)
- },[heroPaused])
+ },[heroVisible,heroHovered,heroFocused])
  function quote(selected=''){
 
   const form=document.getElementById('enquiry')
@@ -74,10 +81,16 @@ function App(){
  return <>
  <Header sections={sections} slug={slug} models={models} active={active} quote={quote}><Brand/></Header>
  <main>
- <section id="home" className={'hero frame'+slide} onMouseEnter={()=>setHeroPaused(true)} onMouseLeave={()=>setHeroPaused(false)} onFocus={()=>setHeroPaused(true)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setHeroPaused(false)}}>
- <div className="wrap heroInner"><div key={slide} className="intro" aria-live="off">
+ <section id="home" ref={heroRef} className={'hero frame'+slide}
+  onPointerEnter={event=>{if(event.pointerType==='mouse')setHeroHovered(true)}}
+  onPointerLeave={event=>{if(event.pointerType==='mouse')setHeroHovered(false)}}
+  onFocus={event=>setHeroFocused(event.target.matches(':focus-visible'))}
+  onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setHeroFocused(false)}}>
+ <div className="wrap heroInner"><div className="heroIntroDeck" aria-live="off">
+ {slides.map(([label,title,line,copy,action,target],index)=><div key={target} className={'intro'+(slide===index?' isActive':'')} aria-hidden={slide!==index} inert={slide!==index}>
  <div className="label">{label}</div><h1>{title}<br/><em>{line}</em></h1><p>{copy}</p>
- <div className="actions"><a className="btn gold" href={'#'+target}>{action}<ArrowRight/></a><button type="button" popoverTarget="callContacts" className="btn outline"><Phone/>Call Now</button></div></div>
+ <div className="actions"><a className="btn gold" href={'#'+target}>{action}<ArrowRight/></a><button type="button" popoverTarget="callContacts" className="btn outline"><Phone/>Call Now</button></div></div>)}
+ </div>
  <HeroInverter/>
  </div>
  </section>
@@ -100,7 +113,7 @@ function App(){
  <Products quote={quote}/>
  <Guide quote={quote}/>
  <Projects/>
- <Gallery/>
+ <Gallery contacts={contacts}/>
  <FAQ quote={quote}/>
  <Enquiry contacts={contacts} models={models}/>
  </main>

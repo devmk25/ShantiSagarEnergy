@@ -28,7 +28,9 @@ svg{width:20px;height:20px;flex-shrink:0;vertical-align:middle}
 .frame2:before{transform:scale(1.45);transform-origin:60% 95%}
 .hero:after{background:linear-gradient(90deg,#031932ed 0%,#041d3ace 25%,#03204170 48%,transparent 74%),linear-gradient(0deg,#02162c72,transparent 37%)}
 .heroInner{min-height:clamp(530px,43vw,710px);display:flex;flex-direction:column;justify-content:center;position:relative;padding:60px 0}
-.intro{animation:rise .45s ease-out}
+.heroIntroDeck{display:grid;width:100%;min-width:0}
+.heroIntroDeck .intro{grid-area:1/1;visibility:hidden;align-self:start}
+.heroIntroDeck .intro.isActive{visibility:visible;animation:rise .45s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .label{text-transform:uppercase;letter-spacing:2.2px;font-weight:800;font-size:13px;display:flex;align-items:center;gap:13px;color:#174986}
 .label:before{content:"";background:var(--gold);width:38px;height:3px}
