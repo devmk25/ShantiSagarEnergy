@@ -1,0 +1,97 @@
+#contact{
+  background:radial-gradient(ellipse at 0 100%,#14467a,transparent 58%),linear-gradient(120deg,#061b38,#092e60);
+  color:white;position:relative;isolation:isolate;overflow:hidden
+}
+#contact:before{
+  content:"";position:absolute;inset:56% 0 -60% -10%;z-index:-1;
+  background:linear-gradient(#9bcaff23 1px,transparent 1px),linear-gradient(90deg,#9bcaff23 1px,transparent 1px);
+  background-size:76px 52px;transform:perspective(470px) rotateX(55deg) rotateZ(-15deg);
+  mask-image:linear-gradient(transparent,#000)
+}
+.leadLayout{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center;gap:7%}
+.salesTeam h2{font-size:clamp(38px,3.8vw,58px);line-height:1.1;max-width:12em;margin:21px 0}
+.salesTeam h2 em{display:block}
+.salesTeam p{color:#d4e2f5;line-height:1.75;max-width:450px}
+.salesArea,.salesPerson,.leadForm fieldset button,.salesOptions label,.unitStepper{display:flex;align-items:center}
+.salesArea{gap:9px;font-weight:700;font-size:15px;margin:24px 0 34px}
+.salesArea svg{color:var(--gold)}
+.salesPeople{display:grid;gap:14px}
+.salesPerson{gap:10px;background:#ffffff0e;backdrop-filter:blur(8px);border:1px solid #ffffff30;border-radius:16px;padding:18px}
+.salesPerson span,.directCall,.directChat,.unitStepper button{display:grid;place-items:center;flex-shrink:0}
+.salesPerson span,.directCall,.directChat{width:44px;height:44px;border-radius:50%}
+.salesPerson span{background:#ffca45;color:var(--ink);font-weight:800;margin-right:4px}
+.salesPerson a:first-of-type{color:#d7e8fd;font-size:14px;flex:1}
+.salesPerson strong{display:block;color:white;font-size:17px;margin-bottom:4px}
+.directCall{background:#ffffff17}
+.directChat{background:#0c835a}
+.salesPerson a:hover{color:var(--gold)}
+.salesPerson a:hover svg{transform:scale(1.1)}
+.leadForm{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 18px;
+  padding:clamp(26px,2.6vw,42px);background:white;box-shadow:0 18px 65px #000e2350;
+  border-radius:24px;color:var(--ink);min-width:0
+}
+.leadForm .wide,.leadForm h3{grid-column:1/-1}
+.leadForm h3{margin:0 0 3px;letter-spacing:-.04em;font-size:clamp(25px,2.2vw,33px)}
+.leadForm label,.leadForm legend{font-size:14px;font-weight:750;min-width:0}
+.leadForm :is(span,small){font-weight:500;color:#53657d}
+.leadForm fieldset{min-width:0;border:none;padding:0;margin:0;display:grid;gap:8px}
+.leadForm legend{padding:0;margin-bottom:7px}
+.buyerOptions{grid-template-columns:repeat(3,minmax(0,1fr))}
+.salesOptions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.leadForm fieldset button,.salesOptions label,.unitStepper,.leadForm label> :is(input:not([type=radio]),select,textarea){
+  background:#f9fbfe;border-radius:9px;border:1px solid #ccd7e5;min-height:46px
+}
+.leadForm fieldset button,.salesOptions label{justify-content:center;gap:8px;font-weight:700;font-size:14px;cursor:pointer}
+.leadForm fieldset button svg{width:18px;height:18px}
+.buyerOptions button[aria-pressed=true],.salesOptions label:has(:checked){background:#edf5ff;border-color:#23558c;color:#124780}
+.salesOptions input{width:17px;height:17px;accent-color:var(--blue);margin:0}
+.leadForm label> :is(input:not([type=radio]),select,textarea){display:block;width:100%;margin-top:7px;font:inherit;font-size:16px;font-weight:500;color:inherit;padding:10px 12px}
+.leadForm textarea{resize:vertical;line-height:1.45}
+.leadForm :is(input,textarea)::placeholder{color:#687991;font-size:14px}
+.leadForm :is(input,textarea,select,button):focus-visible,.unitStepper:focus-within{outline:3px solid #377ac340;border-color:#245994}
+.unitField label{display:block}
+.unitStepper{margin-top:7px;overflow:hidden}
+.unitStepper input{width:100%;min-width:0;background:transparent;border:0;text-align:center;font-weight:700}
+.leadForm .unitStepper input:focus-visible{outline:none}
+.unitStepper button{height:44px;width:46px;color:#165288}
+.unitStepper button:disabled{opacity:.4;cursor:default}
+.unitStepper button:enabled:hover,.buyerOptions button:hover,.salesOptions label:hover{background:#e2efff}
+.leadForm .sendQuote{background:#087650;color:white;gap:10px;padding-inline:10px;margin-top:3px}
+.sendQuote:hover{background:#056341}
+.leadForm small{text-align:center;line-height:1.5;margin-top:-7px}
+@media(max-width:1150px){
+  .leadLayout{gap:4%}
+  .salesPerson{padding:15px 12px;gap:7px}
+  .salesPerson span{margin:0}
+  .leadForm fieldset button{font-size:13px;gap:5px}
+}
+@media(max-width:960px){
+  .leadLayout{grid-template-columns:minmax(0,1fr);gap:30px;max-width:740px}
+  .salesTeam h2 em{display:inline}
+  .salesTeam h2,.salesTeam p{max-width:none}
+  .salesPeople{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .salesPerson span{display:none}
+  .salesArea{margin:18px 0 24px}
+}
+@media(max-width:650px){
+  .salesPeople{grid-template-columns:minmax(0,1fr);gap:10px}
+  .salesPerson span{display:grid}
+  .leadLayout{gap:22px}
+  .salesTeam h2{font-size:34px;margin:16px 0}
+  .salesTeam p{font-size:15px}
+  .salesArea{font-size:14px}
+  .leadForm{grid-template-columns:minmax(0,1fr);padding:21px 18px;border-radius:18px;gap:16px}
+  .leadForm fieldset button{flex-direction:column;padding:9px 0;font-size:12px;gap:6px}
+  .salesOptions label{font-size:13px;gap:6px}
+  .leadForm fieldset{gap:6px}
+  .leadForm .sendQuote{font-size:14px}
+}
+@media(max-width:375px){
+  .salesPerson span,.sendQuote svg:last-child{display:none}
+  .leadForm{padding-inline:14px}
+  .leadForm fieldset button{font-size:11px}
+  .salesOptions label{font-size:12px}
+  .salesOptions input{width:14px;height:14px}
+  .salesArea{font-size:13px}
+}
