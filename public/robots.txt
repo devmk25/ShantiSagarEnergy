@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shanti-sagar-energycom.vercel.app/sitemap.xml
+Sitemap: https://shantisagarenergy.com/sitemap.xml

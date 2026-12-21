@@ -2,7 +2,7 @@ import {readFile,writeFile} from 'node:fs/promises'
 import {renderPage} from './.prerender/entry-server.js'
 import {businessName,contacts,serviceAreas} from './business.js'
 
-const defaultSiteUrl='https://shanti-sagar-energycom.vercel.app'
+const defaultSiteUrl='https://shantisagarenergy.com'
 const siteUrl=new URL(process.env.SITE_URL || defaultSiteUrl)
 if(siteUrl.protocol!=='https:' || siteUrl.pathname!=='/' || siteUrl.search || siteUrl.hash){
   throw new Error('SITE_URL must be an HTTPS website origin')
