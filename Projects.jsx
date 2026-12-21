@@ -18,7 +18,7 @@ const photoPath = photo => '/projects/'+photo.file+'.webp'
 
 export default function Projects(){
   const [group,setGroup] = useState(0)
-  const [reducedMotion,setReducedMotion] = useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [reducedMotion,setReducedMotion] = useState(false)
   const [visible,setVisible] = useState(false)
   const [loaded,setLoaded] = useState(()=>new Set())
   const section = useRef(null)
@@ -28,9 +28,15 @@ export default function Projects(){
   useEffect(()=>{
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     const update = event=>setReducedMotion(event.matches)
+    setReducedMotion(preference.matches)
     preference.addEventListener('change',update)
     return ()=>preference.removeEventListener('change',update)
   },[])
+
+  useEffect(()=>{
+    const ready=[...section.current.querySelectorAll('img[data-photo]')].filter(image=>image.complete&&image.naturalWidth>0).map(image=>image.dataset.photo)
+    setLoaded(current=>new Set([...current,...ready]))
+  },[reducedMotion])
 
   useEffect(()=>{
     const observer = new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:0.2})
@@ -59,7 +65,7 @@ export default function Projects(){
           {layers.map((layer,layerIndex)=>
             <div className={'projectTileImage'+(layerIndex===activeGroup?' isActive':'')} key={layer.file}
               aria-hidden={layerIndex!==activeGroup} style={{'--photo-delay':index*40+'ms'}}>
-              <img src={photoPath(layer)} alt={layer.title} loading="eager" fetchPriority="low" decoding="async" style={{objectPosition:layer.position}}
+              <img src={photoPath(layer)} alt={layer.title} data-photo={layer.file} loading="eager" fetchPriority="low" decoding="async" style={{objectPosition:layer.position}}
                 onLoad={()=>setLoaded(current=>current.has(layer.file)?current:new Set([...current,layer.file]))}/>
               <div className="projectCaption">
                 <span>{layer.category}</span>

@@ -72,14 +72,13 @@ const topics = [
 export default function FAQ({quote}){
   const [selected,setSelected]=useState(0)
   const [expanded,setExpanded]=useState(0)
-  const topic=topics[selected]
   return <section id="faq" className="wrap pad faqLayout" aria-labelledby="faqTitle">
     <div>
       <div className="label">FAQ</div>
       <h2 id="faqTitle">Frequently asked questions</h2>
       <div className="faqTopics" role="group" aria-label="Choose a topic">
         {topics.map(({name,icon:Icon},i)=>
-          <button key={name} aria-pressed={selected===i} aria-controls="faqAnswers"
+          <button key={name} aria-pressed={selected===i} aria-controls={'faqTopic-'+i}
             onClick={()=>{setSelected(i);setExpanded(0)}}>
             <Icon aria-hidden="true"/>{name}<ChevronRight aria-hidden="true"/>
           </button>
@@ -87,20 +86,23 @@ export default function FAQ({quote}){
       </div>
     </div>
     <div id="faqAnswers">
-      <h3 aria-live="polite">{topic.name}</h3>
-      {topic.items.map(([question,answer,link],i)=>{
-        const open=expanded===i
-        return <div className="faqItem" key={question}>
-          <h4><button aria-expanded={open} aria-controls={'answer-'+i}
-            onClick={()=>setExpanded(open?-1:i)}>
-            {question}<Plus aria-hidden="true"/>
-          </button></h4>
-          <div hidden={!open} id={'answer-'+i}>
-            <p>{answer}</p>
-            {link && <a className="textLink" href={link[1]}>{link[0]} <ArrowUpRight/></a>}
+      {topics.map((topic,topicIndex)=><div key={topic.name} id={'faqTopic-'+topicIndex} hidden={selected!==topicIndex}>
+        <h3>{topic.name}</h3>
+        {topic.items.map(([question,answer,link],i)=>{
+          const open=selected===topicIndex&&expanded===i
+          const answerId='answer-'+topicIndex+'-'+i
+          return <div className="faqItem" key={question}>
+            <h4><button aria-expanded={open} aria-controls={answerId}
+              onClick={()=>setExpanded(open?-1:i)}>
+              {question}<Plus aria-hidden="true"/>
+            </button></h4>
+            <div hidden={!open} id={answerId}>
+              <p>{answer}</p>
+              {link && <a className="textLink" href={link[1]}>{link[0]} <ArrowUpRight/></a>}
+            </div>
           </div>
-        </div>
-      })}
+        })}
+      </div>)}
       <div className="faqHelp"><Headset aria-hidden="true"/><strong>Still have a question?</strong>
         <button className="btn gold" onClick={()=>quote()}>Ask our team <ArrowUpRight/></button>
       </div>

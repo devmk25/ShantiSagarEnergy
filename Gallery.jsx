@@ -16,14 +16,20 @@ export default function Gallery({contacts}){
   const [index, setIndex] = useState(0)
   const [visible,setVisible] = useState(false)
   const [loaded,setLoaded] = useState(()=>new Set())
-  const [reducedMotion,setReducedMotion] = useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [reducedMotion,setReducedMotion] = useState(false)
   const section = useRef(null)
 
   useEffect(()=>{
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     const update = event=>setReducedMotion(event.matches)
+    setReducedMotion(preference.matches)
     preference.addEventListener('change',update)
     return ()=>preference.removeEventListener('change',update)
+  },[])
+
+  useEffect(()=>{
+    const ready=[...section.current.querySelectorAll('img[data-poster]')].filter(image=>image.complete&&image.naturalWidth>0).map(image=>Number(image.dataset.poster))
+    setLoaded(current=>new Set([...current,...ready]))
   },[])
 
   useEffect(()=>{
@@ -51,7 +57,7 @@ export default function Gallery({contacts}){
             <div className="posterStage">
               <img className="posterBackdrop" loading="eager" fetchPriority="low" decoding="async" alt="" src={src}/>
               <div className="posterArtFrame" style={{'--poster-ratio':width/(height*visibleFraction)}}>
-                <img className="posterArt" loading="eager" fetchPriority="low" decoding="async" alt={title} src={src}
+                <img className="posterArt" loading="eager" fetchPriority="low" decoding="async" alt={title} src={src} data-poster={id}
                   onLoad={()=>setLoaded(current=>current.has(id)?current:new Set([...current,id]))}/>
               </div>
             </div>
