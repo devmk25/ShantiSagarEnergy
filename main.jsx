@@ -6,7 +6,7 @@ import './style.css'
 
 const root = document.getElementById('root')
 if(root.hasChildNodes()){
-  hydrateRoot(root,<App/>)
+  hydrateRoot(root,<App path={location.pathname}/>)
 }else{
-  createRoot(root).render(<App/>)
+  createRoot(root).render(<App path={location.pathname}/>)
 }

@@ -60,7 +60,7 @@ export default function Header({children, sections, slug, models, active, quote}
         {sections.map(name=>{
           const id=slug(name)
           return <div className="navEntry" key={id}>
-            <a href={'#'+id} aria-current={active===id?'location':undefined}>{name==='Contact'?'Contact Us':name}</a>
+            <a href={id==='contact'?'#contact':'/#'+id} aria-current={active===id?'location':undefined}>{name==='Contact'?'Contact Us':name}</a>
             {id==='products'&&<>
               <button className="modelToggle" ref={modelToggle} aria-controls="modelLinks"
                 aria-expanded={products} aria-label="Inverter models" onClick={()=>setProducts(!products)}>
@@ -68,8 +68,8 @@ export default function Header({children, sections, slug, models, active, quote}
               </button>
               <div id="modelLinks" hidden={!products}>
                 <strong>SMA Sunny Boy</strong>
-                {models.map(kw=><a key={kw} href={'#sunny-boy-'+kw.replace('.','-')}>Sunny Boy {kw} kW <ArrowUpRight/></a>)}
-                <a href="#compare"><Columns3/>Compare models</a>
+                {models.map(kw=><a key={kw} href={'/#sunny-boy-'+kw.replace('.','-')}>Sunny Boy {kw} kW <ArrowUpRight/></a>)}
+                <a href="/#compare"><Columns3/>Compare models</a>
                 <a href="/SMA-Sunny-Boy.pdf" download><Download/>Datasheet (PDF)</a>
               </div>
             </>}

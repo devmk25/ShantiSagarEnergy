@@ -12,11 +12,11 @@ export default function Footer({children,sections,slug,models,contacts,quote}){
       </div>
       <div className="footerLinks" role="navigation" aria-label="Footer quick links">
         <h3>Quick links</h3>
-        {sections.map(name=><a key={name} href={'#'+slug(name)}>{name}</a>)}
+        {sections.map(name=><a key={name} href={name==='Contact'?'#contact':'/#'+slug(name)}>{name}</a>)}
       </div>
       <div className="footerLinks" role="navigation" aria-label="Inverter models">
         <h3>Our products</h3>
-        {models.map(kw=><a key={kw} href={'#sunny-boy-'+kw.replace('.','-')}>Sunny Boy {kw} kW</a>)}
+        {models.map(kw=><a key={kw} href={'/#sunny-boy-'+kw.replace('.','-')}>Sunny Boy {kw} kW</a>)}
         <a className="footerDownload" href="/SMA-Sunny-Boy.pdf" download><Download/>Datasheet</a>
       </div>
       <div className="footerContacts">

@@ -1,4 +1,5 @@
-import {readFile,writeFile} from 'node:fs/promises'
+import {pages} from './distribution.js'
+import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {renderPage} from './.prerender/entry-server.js'
 import {businessName,contacts,serviceAreas} from './business.js'
 
@@ -76,5 +77,28 @@ const rendered=html.replaceAll(defaultSiteUrl,origin)
   .replace(root,()=>'<div id="root">'+markup+'</div>')
 await writeFile(htmlPath,rendered)
 await writeFile(new URL('./dist/robots.txt',import.meta.url),'User-agent: *\nAllow: /\n\nSitemap: '+origin+'/sitemap.xml\n')
-await writeFile(new URL('./dist/sitemap.xml',import.meta.url),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>'+homepage+'</loc></url>\n</urlset>\n')
-console.log('Prerendered crawlable homepage and SEO files for '+homepage)
+for(const page of pages){
+  const url=origin+page.path
+  const folder=new URL('.'+page.path,htmlPath)
+  await mkdir(folder,{recursive:true})
+  const schema={
+    '@context':'https://schema.org',
+    '@type':'WebPage',url,name:page.title,description:page.description,
+    isPartOf:{'@id':homepage+'#website'},
+    publisher:{'@id':homepage+'#organization','@type':'Organization',name:businessName,url:homepage}
+  }
+  const document=html.replaceAll(defaultSiteUrl,origin)
+    .replace('<link rel="preload" as="image" href="/roof.webp">','')
+    .replace(/<title>.*?<\/title>/,'<title>'+page.title+' | '+businessName+'</title>')
+    .replaceAll('href="'+homepage+'"','href="'+url+'"')
+    .replace('content="'+homepage+'"','content="'+url+'"')
+    .replace(/((?:og:title|twitter:title)" content=")[^"]+/g,(_,prefix)=>prefix+page.title)
+    .replace(/(description" content=")[^"]+/g,(_,prefix)=>prefix+page.description)
+    .replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema)+'</script></head>')
+    .replace(root,()=>'<div id="root">'+renderPage(page.path)+'</div>')
+  await writeFile(new URL('index.html',folder),document)
+}
+const urls=[homepage,...pages.map(page=>origin+page.path)]
+const entries=urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')
+await writeFile(new URL('sitemap.xml',htmlPath),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+entries+'\n</urlset>\n')
+console.log('Prerendered '+urls.length+' pages for '+homepage)

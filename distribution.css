@@ -1,0 +1,8 @@
+.supplyIntro{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center}
+.supplyIntro img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px}
+.supplyIntro h1{font-size:clamp(31px,4vw,66px);text-wrap:balance}
+.supplyIntro .actions,.supplyLinks{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:28px;align-items:center}
+.supply .textLink{margin:0}
+.supply a:hover,.serviceAreas a:not(.textLink):hover{text-decoration:underline}
+@media(max-width:850px){.supplyIntro{grid-template-columns:minmax(0,1fr);gap:28px}.supplyIntro img{max-height:400px}}
+

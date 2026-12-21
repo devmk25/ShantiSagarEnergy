@@ -1,3 +1,5 @@
+import DistributionPage from './DistributionPage.jsx'
+import {pages} from './distribution.js'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import FAQ from './FAQ.jsx'
@@ -21,7 +23,7 @@ const slides=[
 ]
 const benefits=[[ShieldCheck,'Authorised Distributor','Shantisagar Energy'],[Sun,'German Engineering','SMA Solar Technology'],[MonitorSmartphone,'Smart Monitoring','SMA Energy App'],[Headset,'Local Support','Sangli & Kolhapur']]
 function Brand(){
- return <a className="brand" href="#home"><img src="/mark.webp" alt=""/><span>SHANTISAGAR<small>ENERGY</small></span></a>
+ return <a className="brand" href="/#home"><img src="/mark.webp" alt=""/><span>SHANTISAGAR<small>ENERGY</small></span></a>
 }
 function ContactPicker({call=false}){
  const id=call?'callContacts':'waContacts'
@@ -41,19 +43,21 @@ function ContactPicker({call=false}){
    )}
  </div>
 }
-export default function App(){
+export default function App({path="/"}){
+ const page=pages.find(item=>item.path===path.replace(/index[.]html$/, "").replace(/\/?$/, "/"))
  const [active,setActive]=useState('home'),[slide,setSlide]=useState(0)
  const [heroHovered,setHeroHovered]=useState(false),[heroFocused,setHeroFocused]=useState(false),[heroVisible,setHeroVisible]=useState(true)
  const heroRef=useRef(null)
 
  useEffect(()=>{
+  if(page) return
   const observer=new IntersectionObserver(([entry])=>setHeroVisible(entry.isIntersecting),{threshold:0.15})
   observer.observe(heroRef.current)
   return ()=>observer.disconnect()
  },[])
 
  useEffect(()=>{
-  if(!heroVisible || heroHovered || heroFocused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if(page || !heroVisible || heroHovered || heroFocused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const timer=window.setInterval(()=>setSlide(current=>(current+1)%slides.length),2000)
   return ()=>window.clearInterval(timer)
  },[heroVisible,heroHovered,heroFocused])
@@ -66,6 +70,7 @@ export default function App(){
  }
 
  useEffect(()=>{
+  if(page) return
   const update=()=>{
    let section=sections.filter(s=>document.getElementById(slug(s)).getBoundingClientRect().top<=130).pop()
    setActive(innerHeight+scrollY>=document.documentElement.scrollHeight-3?'contact':slug(section||'Home'))
@@ -76,8 +81,9 @@ export default function App(){
  },[])
 
  return <>
- <Header sections={sections} slug={slug} models={models} active={active} quote={quote}><Brand/></Header>
+ <Header sections={sections} slug={slug} models={models} active={page?null:active} quote={quote}><Brand/></Header>
  <main>
+ {page?<DistributionPage page={page} quote={quote}/>:<>
  <section id="home" ref={heroRef} className={'hero frame'+slide}
   onPointerEnter={event=>{if(event.pointerType==='mouse')setHeroHovered(true)}}
   onPointerLeave={event=>{if(event.pointerType==='mouse')setHeroHovered(false)}}
@@ -114,16 +120,16 @@ export default function App(){
  <section className="pale" id="service-areas" aria-labelledby="serviceAreasTitle">
    <div className="wrap pad serviceAreas">
      <div className="label">Local distribution</div>
-     <h2 id="serviceAreasTitle">SMA Sunny Boy supply across Sangli &amp; Kolhapur</h2>
-     <p>Our sales team helps homeowners and solar installers compare five Sunny Boy capacities, check availability and request a quotation.</p>
+     <h2 id="serviceAreasTitle"><a href={pages[2].path}>SMA Sunny Boy supply across Sangli &amp; Kolhapur</a></h2>
+     <p>Compare five Sunny Boy capacities, check availability and request a home or <a href={pages[3].path}>wholesale inverter quote</a>.</p>
      <div className="serviceAreaGrid">
        <article>
-         <h3>SMA solar inverter distributor in Sangli</h3>
+         <h3><a href={pages[0].path}>SMA solar inverter distributor in Sangli</a></h3>
          <p>Contact us for 3.0, 3.6, 4.0, 5.0 and 6.0 kW Sunny Boy inverters for rooftop projects across Sangli. Share your model, quantity and delivery location for a quote.</p>
          <a className="textLink" href="#enquiry">Request a Sangli quote <ArrowUpRight/></a>
        </article>
        <article>
-         <h3>SMA solar inverter distributor in Kolhapur</h3>
+         <h3><a href={pages[1].path}>SMA solar inverter distributor in Kolhapur</a></h3>
          <p>We help Kolhapur homeowners and solar installers source single-phase SMA Sunny Boy inverters. Ask about model availability, technical specifications and order requirements.</p>
          <a className="textLink" href="#enquiry">Request a Kolhapur quote <ArrowUpRight/></a>
        </article>
@@ -134,6 +140,7 @@ export default function App(){
  <Projects/>
  <Gallery contacts={contacts}/>
  <FAQ quote={quote}/>
+ </>}
  <Enquiry contacts={contacts} models={models}/>
  </main>
  <Footer sections={sections} slug={slug} models={models} contacts={contacts} quote={quote}><Brand/></Footer>
